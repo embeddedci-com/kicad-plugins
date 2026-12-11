@@ -1,0 +1,19 @@
+# AI pull-request review (advisory). See https://github.com/embeddedci-com/code-reviewer-action
+name: AI review
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
+  issue_comment:
+    types: [created]
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+jobs:
+  review:
+    uses: embeddedci-com/code-reviewer-action/.github/workflows/review.yml@v1
+    with:
+      profile: python
+    secrets:
+      # Only the review key, not every repository secret.
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
